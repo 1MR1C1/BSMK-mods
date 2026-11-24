@@ -65,7 +65,7 @@
       "name": "Block Story Core",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.17.0",
+      "version": "1.0.18.0",
       "summary": "The framework every Mod Kit mod runs on — install it once, it updates itself.",
       "description": "Block Story Core is the engine room behind every mod in the Mod Kit. It loads your mods when the game starts and gives them a shared toolbox, so creators don't rebuild the basics every time: adding blocks and items, making custom creatures and pets with their own models, hooking into the world, the player and game events, and binding keys. It also adds the \"Mods\" button to the game's main menu so you can see and manage what's running.\n\nIf a mod says it \"needs Core,\" this is it. You install it once — after that it updates on its own through the Mod Kit whenever there's a new version. On its own it changes nothing about how the game plays; it just makes the other mods work.\n\n─────────────────────────────\nFor creators: everything in Core is optional\n\nUse the parts you want and skip the rest. Settings pages, keybinds, icons, control tips, items, creatures and pets are all there if you need them, and none of it shows up if you don't. The full list is in the Toolbox SDK guide in the Mod Kit.\n\nFor creators: adding your mod to the Mods menu\n\nIf you build with the Mod Kit, this is already done for you — your mod shows up in the in-game Mods button, with its own on/off switch, automatically.\n\nIf you're coding a mod without the Kit, it takes one step. Reference BlockStoryCore.dll (it sits in your game's BepInEx/plugins folder once Core is installed), and in your plugin's Awake() register with the toolbox:\n\n    using BlockStoryCore;\n\n    ModRegistry.Register(new ModInfo\n    {\n        Name        = \"My Mod\",\n        Description = \"What my mod does.\",\n        GetEnabled  = () => _enabled,        // your mod's current on/off state\n        SetEnabled  = on => _enabled = on,   // flip your mod on/off\n        HasConfig   = true,                  // false if your mod has no settings\n        OpenConfig  = () => { /* open your settings screen */ }\n    });\n\nThat's the whole hook. Core draws the row, the ON/OFF switch, and (if HasConfig) a Config button, and the menu scrolls to fit any number of mods. The rest of the toolbox — blocks, items, creatures, pets, world/player/event hooks, keybinds — lives in the same BlockStoryCore namespace; see the toolbox docs for those.",
       "category": "Library/API",
@@ -79,9 +79,9 @@
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.4.1.0/shot1.png",
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.4.1.0/shot2.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.0.17.0/BlockStoryCore.dll",
-      "size": 593160,
-      "sha256": "992F739DC319A0B18BBE26C9363DE99836FA5005A6842201D6BC8296033478D2",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.0.18.0/BlockStoryCore.dll",
+      "size": 625928,
+      "sha256": "30F436F9D4ADDD260DAC43261098A597D54714B18EB346BE1CEB8D856EE2D6D3",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -99,12 +99,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- The Mods menu now lists every mod you have, not just Mod Kit ones. Other mods get an icon, their settings as a normal page and an on/off switch\n- On a Block Story Server world that sets its mod list, players with missing mods or different versions are sent back to the menu with a message saying which ones",
+      "changelog": "- For creators: new one-line builders for items, weapons, food, placeable blocks, your own crafting tables, furnace and cauldron recipes, wild creatures and pets\n- Pets made with Core show their own picture on the summon button",
       "minCoreVersion": "",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-10-07T12:02:23.255141Z",
-      "updatedUtc": "2026-11-16T16:52:31.0000000Z",
+      "updatedUtc": "2026-11-24T11:35:25.0000000Z",
       "countFrom": {
         "1.0.14.0": 6,
         "1.0.13.0": 6,
@@ -124,7 +124,8 @@
       },
       "authorNum": 294251978,
       "changelogs": {
-        "1.0.17.0": "- The Mods menu now lists every mod you have, not just Mod Kit ones. Other mods get an icon, their settings as a normal page and an on/off switch\n- On a Block Story Server world that sets its mod list, players with missing mods or different versions are sent back to the menu with a message saying which ones"
+        "1.0.17.0": "- The Mods menu now lists every mod you have, not just Mod Kit ones. Other mods get an icon, their settings as a normal page and an on/off switch\n- On a Block Story Server world that sets its mod list, players with missing mods or different versions are sent back to the menu with a message saying which ones",
+        "1.0.18.0": "- For creators: new one-line builders for items, weapons, food, placeable blocks, your own crafting tables, furnace and cauldron recipes, wild creatures and pets\n- Pets made with Core show their own picture on the summon button"
       }
     },
     {
@@ -816,7 +817,7 @@
       "name": "Equipment HUD",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.5.0",
+      "version": "1.0.6.0",
       "summary": "See your gear's durability and get real slots for ammo, torch, potions and food.",
       "description": "Shows your worn gear and its durability above the hotbar. It also adds real slots for ammo, a torch that lights without you holding it, health potions, mana potions and food.\n\nDrop any ammo on the ammo slot and it all stays inside, with a +1 or +2 on the slot showing how many other types are in there. Lift one out and the next comes up. Point at the slot with a window open to see what's inside: left click brings one to the front, right click sends it to your bag. The next ammo key only cycles what fits your weapon, and the slot swaps by itself when you change weapon.\n\nThere are keys for the torch and for changing ammo, and optional keys for using a potion or eating. Auto health potion, auto mana potion and auto food can each be switched on or off.\n\nEverything works on multiplayer servers too.",
       "category": "UI & HUD",
@@ -832,9 +833,9 @@
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.equipmenthud-v1.0.0.0/shot2.png",
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.equipmenthud-v1.0.0.0/shot3.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.equipmenthud-v1.0.5.0/EquipmentHud.dll",
-      "size": 66560,
-      "sha256": "56414A921DB7619891B16D59DE37435589F8EB369B46AB0A7A1B6C0AA660C3A2",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.equipmenthud-v1.0.6.0/EquipmentHud.dll",
+      "size": 68096,
+      "sha256": "A26A465CE9B15E6F7669E617D277B62ED9F5238459D9D35BC6FC757CE3F280C9",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -852,12 +853,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- The ammo slot takes Better Guns' sniper rounds and the sniper uses them from there first\nNeeds framework 1.0.17",
+      "changelog": "- Torches, potions and food you pick up go into the HUD slot that already holds them\nNeeds framework 1.0.17",
       "minCoreVersion": "1.0.17",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-11-04T22:24:39.0000000Z",
-      "updatedUtc": "2026-11-20T13:19:23.0000000Z",
+      "updatedUtc": "2026-11-24T11:35:25.0000000Z",
       "countFrom": {
         "1.0.2.0": 6,
         "1.0.1.0": 6,
@@ -866,7 +867,8 @@
       "authorNum": 294251978,
       "changelogs": {
         "1.0.4.0": "- Fixed: leaving a world and coming back could empty the HUD slots (torch, food, ammo, potions). Items already lost can't come back, sorry",
-        "1.0.5.0": "- The ammo slot takes Better Guns' sniper rounds and the sniper uses them from there first"
+        "1.0.5.0": "- The ammo slot takes Better Guns' sniper rounds and the sniper uses them from there first",
+        "1.0.6.0": "- Torches, potions and food you pick up go into the HUD slot that already holds them"
       }
     },
     {
@@ -1081,7 +1083,7 @@
       "name": "Mouse Controls",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.8.0",
+      "version": "1.0.9.0",
       "summary": "Minecraft style inventory controls, sorting, Take all and Store all, and hold right click to keep placing blocks.",
       "description": "Every inventory and chest works with the mouse the way you'd expect from Minecraft.\n\nPicking up and putting down\nLeft click picks up a stack and left click puts it down. Right click takes half, then places one at a time. Let go outside a window and nothing lands on the ground, it stays in your hand. Left click outside a window and it goes back where it came from. Right click outside a window throws one on the ground, with shift the whole stack. Armor, rings and other gear pick up and drag like anything else, they don't put themselves on when you click them.\n\nItem info\nPick up an item and left click the i button to read about it. It goes back where it came from.\n\nSharing a stack out\nHold a stack, press and drag over slots. Left drag shares it evenly and whatever's left stays in your hand. Right drag places one in each slot, go over them again to add one more.\n\nGathering\nDouble click an item, or shift click one while you're holding it, and every stack of it in the open windows comes to your hand. Tools stack too, but two worn stacks won't go together, that's the game's rule.\n\nSending across\nShift click sends a stack from bag to chest and back, or bag to hotbar when no chest is open. Stacks fill in order from the first slot. With no chest open, shift clicking gear puts it on if that spot is free. Keep holding and drag to send every slot you pass over. Shift double click sends every stack of that item.\n\nShift and mouse wheel\nHold shift over a stack, wheel down sends one across and wheel up brings one back. The plain wheel still scrolls the bag, even with an item on the mouse.\n\nNumber keys\nWith a window open, point at an item and press 1 to 0. It goes to that hotbar slot and whatever was there swaps back.\n\nSorting\nEvery bag and chest has a small Sort button on top. The button next to it picks how: Type groups blocks, tools, food and so on, A-Z goes by name, and Amount puts the biggest stacks first. Stacks of the same thing join up as they sort. You can set a key to sort whatever you're pointing at, and a key to switch the sort type.\n\nChests\nTake all empties the chest into your bag. Store all empties your bag into the chest, your hotbar stays as it is. Top up only sends things the chest already has.\n\nLocked slots\nPoint at a bag or hotbar slot and press your lock key. A gold frame shows it's locked, and sorting, Store all and Top up leave it alone. Press again to unlock.\n\nDrop key\nSet your own key in the settings. It drops one of what you're pointing at with a window open, or what's in your hand when there's no window. Hold ctrl to drop the whole stack. Things the game asks about before dropping are left alone.\n\nOut in the world\nHold right click to keep placing blocks instead of clicking for each one, and set how many blocks per second. Summons and vehicles still take a single click, and this part is off on servers.\n\nEach of these can be switched off on its own.",
       "category": "Quality of Life",
@@ -1096,9 +1098,9 @@
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.mousecontrols-v1.0.1.0/shot2.png",
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.mousecontrols-v1.0.1.0/shot3.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.mousecontrols-v1.0.8.0/MouseControls.dll",
-      "size": 72192,
-      "sha256": "D34A2BB4401C21F8486788D59133D541ADB7D4E1FEE98759C0097DC73E9516C5",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.mousecontrols-v1.0.9.0/MouseControls.dll",
+      "size": 73216,
+      "sha256": "029F0651AF63A9A0B9A4F80FC08FB26ABF40706F90C0BB10D3AC2A14E25BEC60",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -1116,12 +1118,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- Only runs with the real BSMK Core (1.0.16 or newer). Copies of Core and other loaders can't run it, so what you get is always the real thing. Nothing else changed\nNeeds framework 1.0.16",
+      "changelog": "- Fixed lag with very big bags\n- Shift-click in the furnace, cauldron and anvil is left to the game's own new shift-click\nNeeds framework 1.0.16",
       "minCoreVersion": "1.0.16",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-11-04T22:24:39.0000000Z",
-      "updatedUtc": "2026-11-13T20:43:43.0000000Z",
+      "updatedUtc": "2026-11-24T11:35:25.0000000Z",
       "countFrom": {
         "1.0.6.0": 2,
         "1.0.5.0": 3,
@@ -1131,7 +1133,10 @@
         "1.0.1.0": 5,
         "1.0.0.0": 3
       },
-      "authorNum": 294251978
+      "authorNum": 294251978,
+      "changelogs": {
+        "1.0.9.0": "- Fixed lag with very big bags\n- Shift-click in the furnace, cauldron and anvil is left to the game's own new shift-click"
+      }
     },
     {
       "id": "1mr1c1.autopickup",
@@ -1442,7 +1447,7 @@
       "name": "Craft From Inventory",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.9.0",
+      "version": "1.0.10.0",
       "summary": "A recipe panel by the crafting grid that pulls from your bag and nearby chests.",
       "description": "Crafting without the back-and-forth. Craft From Inventory puts a recipe panel right next to your crafting grid, in your inventory and at the crafting table. Find what you want by category or search, click it, and the ingredients drop straight into the grid. It pulls from your bag and from any chests nearby, so you don't have to go fetch stuff first.\n\nWant a lot? Ctrl-click loads 10 crafts, Shift-click loads 100, and Alt-click adds one more each time with a running count. The same keys work on the crafted item to make that many in one go. Changed your mind? Clear sends everything back to the chest it came from.\n\nShort on parts? If you have the materials for them it offers to make them first, as many as the materials stretch to. Furnace recipes still need a furnace, so those aren't offered.\n\nQuick stack is in too. Press one key and everything in your bag goes onto matching stacks in nearby chests, without opening them. Your hotbar and tools stay put.\n\nOnly shows recipes you've unlocked, so it won't spoil your progress. You can peek at locked ones if you want. Chest range is a slider from 4 to 64 blocks. Single player only.",
       "category": "Quality of Life",
@@ -1461,9 +1466,9 @@
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.craftfrominventory-v1.0.0.0/shot5.png",
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.craftfrominventory-v1.0.0.0/shot6.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.craftfrominventory-v1.0.9.0/CraftFromInventory.dll",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.craftfrominventory-v1.0.10.0/CraftFromInventory.dll",
       "size": 118784,
-      "sha256": "CA7105EDE9A85190A82ADBA4786DE71E31640B504B3DDAF776CD0F359F9E4783",
+      "sha256": "DED66E082AA5F2030DF31D49AB589BA03B51FD70C0951FC8ADB1418BFAAEC3F8",
       "downloads": 37,
       "rating": 0,
       "ratingCount": 0,
@@ -1481,12 +1486,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": true,
-      "changelog": "- Right-click a recipe, or an ingredient in the hover box, to see what else it's used in. Back takes you back\n- Show locked now shows every recipe, secret ones too, and the hover tells you how to unlock it\nNeeds framework 1.0.17",
+      "changelog": "- At a modded crafting table the recipe list only shows what that table makes\nNeeds framework 1.0.17",
       "minCoreVersion": "1.0.17",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-10-29T21:47:29.7397570Z",
-      "updatedUtc": "2026-11-20T10:09:55.0000000Z",
+      "updatedUtc": "2026-11-24T11:35:25.0000000Z",
       "countFrom": {
         "1.0.7.0": 5,
         "1.0.6.0": 4,
@@ -1499,7 +1504,8 @@
       },
       "authorNum": 294251978,
       "changelogs": {
-        "1.0.9.0": "- Right-click a recipe, or an ingredient in the hover box, to see what else it's used in. Back takes you back\n- Show locked now shows every recipe, secret ones too, and the hover tells you how to unlock it"
+        "1.0.9.0": "- Right-click a recipe, or an ingredient in the hover box, to see what else it's used in. Back takes you back\n- Show locked now shows every recipe, secret ones too, and the hover tells you how to unlock it",
+        "1.0.10.0": "- At a modded crafting table the recipe list only shows what that table makes"
       }
     },
     {
