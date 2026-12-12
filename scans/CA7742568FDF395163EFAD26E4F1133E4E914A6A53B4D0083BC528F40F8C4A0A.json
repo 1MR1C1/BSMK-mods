@@ -1,0 +1,17 @@
+{
+  "sha256": "CA7742568FDF395163EFAD26E4F1133E4E914A6A53B4D0083BC528F40F8C4A0A",
+  "scannedUtc": "2026-12-12T16:13:47.422Z",
+  "clam": {
+    "ran": true,
+    "found": []
+  },
+  "vt": {
+    "ran": true,
+    "malicious": 0,
+    "suspicious": 0,
+    "total": 69,
+    "flagged": []
+  },
+  "verdict": "clean",
+  "url": "https://github.com/BlueKitsunex777x/BSMK-mods-uploads/releases/download/bluekitsunex777x.kitsunelibrary-v1.0.0.0/KitsuneLibrary.dll"
+}
