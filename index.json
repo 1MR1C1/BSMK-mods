@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedUtc": "2026-11-21T02:25:54.416Z",
+  "updatedUtc": "2026-12-12T16:12:38.730Z",
   "mods": [
     {
       "id": "1mr1c1.xray",
@@ -1942,6 +1942,52 @@
         "1.0.0.0": "- Added: Keybind to toggle ability to damage Npcs"
       },
       "videoUrl": "https://youtu.be/rKYxD-ggevY"
+    },
+    {
+      "id": "bluekitsunex777x.kitsunelibrary",
+      "name": "Kitsune Library",
+      "author": "BlueKitsunex777x",
+      "authorId": "BlueKitsunex777x",
+      "authorNum": 84632135,
+      "version": "1.0.0.0",
+      "summary": "Library mod for some of my mods",
+      "description": "Just a couple of helper function to make my life modding easier\nFeel free to use it for your own mods",
+      "category": "Library/API",
+      "tags": [
+        "Library/API"
+      ],
+      "iconUrl": "https://github.com/BlueKitsunex777x/BSMK-mods-uploads/releases/download/bluekitsunex777x.kitsunelibrary-v1.0.0.0/icon1.png",
+      "screenshots": [
+        "https://github.com/BlueKitsunex777x/BSMK-mods-uploads/releases/download/bluekitsunex777x.kitsunelibrary-v1.0.0.0/shot1.jpg"
+      ],
+      "downloadUrl": "https://github.com/BlueKitsunex777x/BSMK-mods-uploads/releases/download/bluekitsunex777x.kitsunelibrary-v1.0.0.0/KitsuneLibrary.dll",
+      "size": 1980416,
+      "sha256": "CA7742568FDF395163EFAD26E4F1133E4E914A6A53B4D0083BC528F40F8C4A0A",
+      "downloads": 0,
+      "rating": 0,
+      "ratingCount": 0,
+      "gameVersions": [
+        "14.x"
+      ],
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "dependencies": [],
+      "license": "MIT",
+      "verified": false,
+      "flagged": false,
+      "deprecated": false,
+      "featured": false,
+      "changelogs": {},
+      "minCoreVersion": "1.0.18",
+      "conflicts": [],
+      "capabilities": [],
+      "createdUtc": "2026-12-12T12:48:09.7200801Z",
+      "updatedUtc": "2026-12-12T16:12:38.719Z",
+      "countFrom": {
+        "1.0.0.0": 2
+      }
     }
   ]
 }
