@@ -1,0 +1,17 @@
+{
+  "sha256": "BDDD34F1BEE640A0C80CBEA5584286715EA638CAB7635D77BBEDDE51C8F8934A",
+  "scannedUtc": "2026-12-12T16:13:51.365Z",
+  "clam": {
+    "ran": true,
+    "found": []
+  },
+  "vt": {
+    "ran": true,
+    "malicious": 0,
+    "suspicious": 0,
+    "total": 69,
+    "flagged": []
+  },
+  "verdict": "clean",
+  "url": "https://github.com/BlueKitsunex777x/BSMK-mods-uploads/releases/download/bluekitsunex777x.charcoal-v1.0.0.0/Charcoal.dll"
+}
