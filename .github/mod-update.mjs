@@ -10,6 +10,9 @@ import { scanFile, saveScan, describe } from "./virus-scan.mjs";
 import { owns, followRename, liveCount, isBanned } from "./authors.mjs";
 import { hasCheck, required, raiseMinCore, howTo } from "./bsmk-check.mjs";
 
+// store changes are saved under the owner, not the actions bot
+const ME = { name: "1MR1C1", email: "gamerc7102002@gmail.com" };
+
 const dry = process.argv[2] === "--dry";
 const repo = process.env.GITHUB_REPOSITORY || "1MR1C1/BSMK-mods";
 const token = process.env.GITHUB_TOKEN || "";
@@ -212,7 +215,7 @@ async function main() {
       console.log("[index] would write:", JSON.stringify(updated, null, 2));
     } else {
       const put = await gh(`/repos/${repo}/contents/index.json`, "PUT", {
-        message: `store: ${current.id} v${wanted.version} by ${opener}`,
+        message: `store: ${current.id} v${wanted.version} by ${opener}`, author: ME, committer: ME,
         content: Buffer.from(JSON.stringify(catalog, null, 2)).toString("base64"),
         sha: indexSha,
       });

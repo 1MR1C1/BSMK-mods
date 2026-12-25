@@ -10,6 +10,9 @@
 import { readFileSync } from "node:fs";
 import { isBanned } from "./authors.mjs";
 
+// store changes are saved under the owner, not the actions bot
+const ME = { name: "1MR1C1", email: "gamerc7102002@gmail.com" };
+
 const dry = process.argv[2] === "--dry";
 const repo = process.env.GITHUB_REPOSITORY || "1MR1C1/BSMK-mods";
 const token = process.env.GITHUB_TOKEN || "";
@@ -81,7 +84,7 @@ async function editHidden(change) {
     data.Comments ||= [];
     if (change(data.Comments) === false) return;
     const w = await gh(`/repos/${repo}/contents/${FILE}`, "PUT", {
-      message: `hide review ${comment.id} (robot)`, sha,
+      message: `hide review ${comment.id} (robot)`, sha, author: ME, committer: ME,
       content: Buffer.from(JSON.stringify(data, null, 2)).toString("base64"),
     });
     if (w.ok) return;

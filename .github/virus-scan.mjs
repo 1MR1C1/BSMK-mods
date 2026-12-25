@@ -13,6 +13,9 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
+// store changes are saved under the owner, not the actions bot
+const ME = { name: "1MR1C1", email: "gamerc7102002@gmail.com" };
+
 const repo = process.env.GITHUB_REPOSITORY || "1MR1C1/BSMK-mods";
 const token = process.env.GITHUB_TOKEN || "";
 const vtKey = process.env.VT_API_KEY || "";
@@ -131,7 +134,7 @@ export async function saveScan(result) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const old = await gh(`${path}?ref=${BRANCH}`);
     const body = {
-      message: `virus scan ${result.sha256.slice(0, 12)}: ${result.verdict}`, branch: BRANCH,
+      message: `virus scan ${result.sha256.slice(0, 12)}: ${result.verdict}`, branch: BRANCH, author: ME, committer: ME,
       content: Buffer.from(JSON.stringify(result, null, 2)).toString("base64"),
       ...(old.ok ? { sha: (await old.json()).sha } : {}),
     };

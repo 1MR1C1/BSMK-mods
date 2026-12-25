@@ -3,6 +3,9 @@
 import { readFileSync } from "node:fs";
 import { owns, followRename, isBanned } from "./authors.mjs";
 
+// store changes are saved under the owner, not the actions bot
+const ME = { name: "1MR1C1", email: "gamerc7102002@gmail.com" };
+
 const dry = process.argv[2] === "--dry";
 const repo = process.env.GITHUB_REPOSITORY || "1MR1C1/BSMK-mods";
 const token = process.env.GITHUB_TOKEN || "";
@@ -186,7 +189,7 @@ async function main() {
       console.log("[index] would write:", JSON.stringify(current, null, 2));
     } else {
       const put = await gh(`/repos/${repo}/contents/index.json`, "PUT", {
-        message: `store: listing edit ${current.id} by ${opener}`,
+        message: `store: listing edit ${current.id} by ${opener}`, author: ME, committer: ME,
         content: Buffer.from(JSON.stringify(catalog, null, 2)).toString("base64"),
         sha,
       });

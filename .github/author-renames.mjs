@@ -1,5 +1,9 @@
 // Runs once a day inside GitHub Actions on the store repo (see author-renames.yml).
 // Dry run on a PC: GITHUB_TOKEN=... node author-renames.mjs --dry   (reads the live store, writes nothing)
+
+// store changes are saved under the owner, not the actions bot
+const ME = { name: "1MR1C1", email: "gamerc7102002@gmail.com" };
+
 const dry = process.argv[2] === "--dry";
 const repo = process.env.GITHUB_REPOSITORY || "1MR1C1/BSMK-mods";
 const token = process.env.GITHUB_TOKEN || "";
@@ -24,7 +28,7 @@ async function readFile(file) {
 async function writeFile(file, sha, data, message) {
   if (dry) { console.log(`[write] ${file}: ${message}`); return true; }
   const put = await gh(`/repos/${repo}/contents/${file}`, "PUT", {
-    message, sha, content: Buffer.from(JSON.stringify(data, null, 2)).toString("base64"),
+    message, sha, author: ME, committer: ME, content: Buffer.from(JSON.stringify(data, null, 2)).toString("base64"),
   });
   if (put.status === 409) return false;
   if (!put.ok) throw new Error(`couldn't write ${file}: ${put.status} ${await put.text()}`);
