@@ -1,0 +1,17 @@
+{
+  "sha256": "D2DAE7832BFF4B1868772171B8DAB94FA803AD4D51A93BB72A472FCABA42FB36",
+  "scannedUtc": "2026-12-25T21:31:29.961Z",
+  "clam": {
+    "ran": true,
+    "found": []
+  },
+  "vt": {
+    "ran": true,
+    "malicious": 0,
+    "suspicious": 0,
+    "total": 68,
+    "flagged": []
+  },
+  "verdict": "clean",
+  "url": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.timber-v1.0.0.0/Timber.dll"
+}
