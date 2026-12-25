@@ -65,7 +65,7 @@
       "name": "Block Story Core",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.18.0",
+      "version": "1.0.19.0",
       "summary": "The framework every Mod Kit mod runs on — install it once, it updates itself.",
       "description": "Block Story Core is the engine room behind every mod in the Mod Kit. It loads your mods when the game starts and gives them a shared toolbox, so creators don't rebuild the basics every time: adding blocks and items, making custom creatures and pets with their own models, hooking into the world, the player and game events, and binding keys. It also adds the \"Mods\" button to the game's main menu so you can see and manage what's running.\n\nIf a mod says it \"needs Core,\" this is it. You install it once — after that it updates on its own through the Mod Kit whenever there's a new version. On its own it changes nothing about how the game plays; it just makes the other mods work.\n\n─────────────────────────────\nFor creators: everything in Core is optional\n\nUse the parts you want and skip the rest. Settings pages, keybinds, icons, control tips, items, creatures and pets are all there if you need them, and none of it shows up if you don't. The full list is in the Toolbox SDK guide in the Mod Kit.\n\nFor creators: adding your mod to the Mods menu\n\nIf you build with the Mod Kit, this is already done for you — your mod shows up in the in-game Mods button, with its own on/off switch, automatically.\n\nIf you're coding a mod without the Kit, it takes one step. Reference BlockStoryCore.dll (it sits in your game's BepInEx/plugins folder once Core is installed), and in your plugin's Awake() register with the toolbox:\n\n    using BlockStoryCore;\n\n    ModRegistry.Register(new ModInfo\n    {\n        Name        = \"My Mod\",\n        Description = \"What my mod does.\",\n        GetEnabled  = () => _enabled,        // your mod's current on/off state\n        SetEnabled  = on => _enabled = on,   // flip your mod on/off\n        HasConfig   = true,                  // false if your mod has no settings\n        OpenConfig  = () => { /* open your settings screen */ }\n    });\n\nThat's the whole hook. Core draws the row, the ON/OFF switch, and (if HasConfig) a Config button, and the menu scrolls to fit any number of mods. The rest of the toolbox — blocks, items, creatures, pets, world/player/event hooks, keybinds — lives in the same BlockStoryCore namespace; see the toolbox docs for those.",
       "category": "Library/API",
@@ -79,9 +79,9 @@
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.4.1.0/shot1.png",
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.4.1.0/shot2.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.0.18.0/BlockStoryCore.dll",
-      "size": 625928,
-      "sha256": "30F436F9D4ADDD260DAC43261098A597D54714B18EB346BE1CEB8D856EE2D6D3",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.blockstorycore-v1.0.19.0/BlockStoryCore.dll",
+      "size": 644360,
+      "sha256": "CD70CCE9D2E2289FC3C77C4CA5DC95612F153F031ED48474CB74BB8C479A9124",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -99,12 +99,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- For creators: new one-line builders for items, weapons, food, placeable blocks, your own crafting tables, furnace and cauldron recipes, wild creatures and pets\n- Pets made with Core show their own picture on the summon button",
+      "changelog": "- Things mods share online (chests, lids, locks) now reach everyone straight away on a Block Story Server. Needs server app 1.0.4\n- Items added by mods keep their real look when a friend drops them\n- Your BepInEx and game logs are kept with their date every time you play, nothing gets overwritten\n- Settings: number boxes take a comma or a full stop\n- Fixed: a mod that failed to save could hide the Back button",
       "minCoreVersion": "",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-10-07T12:02:23.255141Z",
-      "updatedUtc": "2026-11-24T11:35:25.0000000Z",
+      "updatedUtc": "2026-12-25T21:00:10.0000000Z",
       "countFrom": {
         "1.0.14.0": 6,
         "1.0.13.0": 6,
@@ -125,7 +125,8 @@
       "authorNum": 294251978,
       "changelogs": {
         "1.0.17.0": "- The Mods menu now lists every mod you have, not just Mod Kit ones. Other mods get an icon, their settings as a normal page and an on/off switch\n- On a Block Story Server world that sets its mod list, players with missing mods or different versions are sent back to the menu with a message saying which ones",
-        "1.0.18.0": "- For creators: new one-line builders for items, weapons, food, placeable blocks, your own crafting tables, furnace and cauldron recipes, wild creatures and pets\n- Pets made with Core show their own picture on the summon button"
+        "1.0.18.0": "- For creators: new one-line builders for items, weapons, food, placeable blocks, your own crafting tables, furnace and cauldron recipes, wild creatures and pets\n- Pets made with Core show their own picture on the summon button",
+        "1.0.19.0": "- Things mods share online (chests, lids, locks) now reach everyone straight away on a Block Story Server. Needs server app 1.0.4\n- Items added by mods keep their real look when a friend drops them\n- Your BepInEx and game logs are kept with their date every time you play, nothing gets overwritten\n- Settings: number boxes take a comma or a full stop\n- Fixed: a mod that failed to save could hide the Back button"
       }
     },
     {
@@ -133,14 +134,15 @@
       "name": "Character Editor",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.7.0",
+      "version": "1.0.8.0",
       "summary": "Change your stats, items, world and quests.",
       "description": "A full editor for your character and your world, for single-player.\n\n- Stats: set your level, XP, skill points and diamonds. Fill or raise your health, mana, breath and hunger, set your armour and damage, or turn on god mode.\n- World: switch between Survival, Creative, Story, Hardcore and Sandbox without losing your stuff. You can also turn on flying in any mode, set the time of day and pick the weather.\n- Inventory: add any item to your bag, crafting slots or hotbar. Fill your equipment slots and repair your gear.\n- Pets: edit your summoned pet's level, XP, health and hunger.\n- Quests: start, finish or reset any quest, with or without the reward.\n- Achievements: complete them one at a time or all at once.\n- Saves: save your whole loadout and load it back later.\n\nGood for testing a build, fixing a save that went wrong, or just playing your way.",
       "category": "Tools & Utility",
       "tags": [
         "Tools & Utility",
         "Quality of Life",
-        "Single Player"
+        "Single Player",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.charactereditor-v1.0.0.0/icon1.png",
       "screenshots": [
@@ -148,9 +150,9 @@
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.charactereditor-v1.0.2.0/shot2.png",
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.charactereditor-v1.0.2.0/shot3.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.charactereditor-v1.0.7.0/CharacterEditor.dll",
-      "size": 81408,
-      "sha256": "619E9E66A304FF2A7E03AD1ED054E5222E5A0D0C4C648256AF47D7BBD2E491C5",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.charactereditor-v1.0.8.0/CharacterEditor.dll",
+      "size": 81920,
+      "sha256": "FD2606DA63823E1045949D7B7A8939A97AB3F858DD2C0B5C8E7503636339D95E",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -168,12 +170,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- Only runs with the real BSMK Core (1.0.16 or newer). Copies of Core and other loaders can't run it, so what you get is always the real thing. Nothing else changed\nNeeds framework 1.0.16",
-      "minCoreVersion": "1.0.16",
+      "changelog": "- Number boxes take a comma or a full stop\nNeeds framework 1.0.19",
+      "minCoreVersion": "1.0.19",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-10-07T12:23:01.491020Z",
-      "updatedUtc": "2026-11-13T20:43:43.0000000Z",
+      "updatedUtc": "2026-12-25T21:00:10.0000000Z",
       "countFrom": {
         "1.0.6.0": 4,
         "1.0.5.0": 3,
@@ -183,7 +185,10 @@
         "1.0.1.0": 6,
         "1.0.0.0": 6
       },
-      "authorNum": 294251978
+      "authorNum": 294251978,
+      "changelogs": {
+        "1.0.8.0": "- Number boxes take a comma or a full stop"
+      }
     },
     {
       "id": "1mr1c1.minimap",
@@ -255,24 +260,25 @@
       "name": "NPC Menu",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.4.0",
-      "summary": "Talk to any NPC from anywhere.",
-      "description": "Press the NPC key for a list of every NPC in the game. Click Talk and their normal quest window opens, as if you'd walked up to them. Take new quests or hand in finished ones without the long walk back.\n\nThe number next to each name shows how many quests that NPC has for you, so you can see who's worth visiting.\n\nNPCs are switched off in Creative mode, so the menu only works in the other modes.",
+      "version": "1.0.5.0",
+      "summary": "Call any NPC from anywhere.",
+      "description": "Call any NPC from anywhere. Press the NPC key and a phone box opens with every NPC in the phone book. Pick one, hit Call, and their normal quest window opens as if you'd walked up to them. Take new quests or hand in finished ones without the long walk back.\n\nThe phone book shows how many quests each NPC has for you, so you can see who's worth a call. Look up a name, or tick Quests only to hide the rest. Press Call again if you don't want to wait for the dialling.\n\nNPCs are switched off in Creative mode, so the menu only works in the other modes.",
       "category": "Quality of Life",
       "tags": [
         "Quality of Life",
         "Adventure & RPG",
-        "Single Player"
+        "Single Player",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.0.0/icon1.png",
       "screenshots": [
-        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.0.0/shot1.png",
-        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.0.0/shot2.png",
-        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.0.0/shot3.png"
+        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.5.0/shot1.png",
+        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.5.0/shot2.png",
+        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.5.0/shot3.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.4.0/NpcMenu.dll",
-      "size": 44032,
-      "sha256": "0AD4FE27A9007162791EA474BF45165DD5677645CE2162EECC6D2E4EFF54944E",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.npcmenu-v1.0.5.0/NpcMenu.dll",
+      "size": 2281984,
+      "sha256": "E72317E26E91F3FD3204F4564A4F337F34D9880E90BB0C40636838AE448439CC",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -290,19 +296,22 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- Only runs with the real BSMK Core (1.0.16 or newer). Copies of Core and other loaders can't run it, so what you get is always the real thing. Nothing else changed\nNeeds framework 1.0.16",
-      "minCoreVersion": "1.0.16",
+      "changelog": "- The menu is a phone box now. Look them up in the phone book and call them\n- Search by name, or show only NPCs with quests\n- Pictures for the male and female peasant\nNeeds framework 1.0.19",
+      "minCoreVersion": "1.0.19",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-10-07T12:23:01.491020Z",
-      "updatedUtc": "2026-11-13T20:43:43.0000000Z",
+      "updatedUtc": "2026-12-25T21:00:10.0000000Z",
       "countFrom": {
         "1.0.3.0": 5,
         "1.0.2.0": 6,
         "1.0.1.0": 5,
         "1.0.0.0": 6
       },
-      "authorNum": 294251978
+      "authorNum": 294251978,
+      "changelogs": {
+        "1.0.5.0": "- The menu is a phone box now. Look them up in the phone book and call them\n- Search by name, or show only NPCs with quests\n- Pictures for the male and female peasant"
+      }
     },
     {
       "id": "1mr1c1.xenor",
@@ -1347,21 +1356,22 @@
       "name": "Server Invites",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.6.0",
-      "summary": "A mod for servers. Still in development.",
-      "description": "A mod for playing on servers. Still in development, so things will change and there may be bugs.",
+      "version": "1.0.7.0",
+      "summary": "Join a friend's server by Steam invite or join code.",
+      "description": "A mod for playing with friends on Block Story Servers. Accept a Steam invite and you land in the world, with the world's mod settings switched on for you.\n\nIf the invite never shows up, your friend can send you a join code instead. Copy it, open this mod's settings and press Paste code.\n\nStill in development, so there may be bugs.",
       "category": "Tools & Utility",
       "tags": [
         "Tools & Utility",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.serverinvites-v1.0.1.0/icon2.png",
       "screenshots": [
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.serverinvites-v1.0.1.0/shot1.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.serverinvites-v1.0.6.0/ServerInvites.dll",
-      "size": 46592,
-      "sha256": "BE2BC9A1B477B9C6552E3E25DEA7846293CF88A4701B454C25902E84815A662B",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.serverinvites-v1.0.7.0/ServerInvites.dll",
+      "size": 49664,
+      "sha256": "7E886D83FABC5A0AA43866C0948ECBA442D4C596C73228DDDC903891B8CB7E27",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -1379,19 +1389,22 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- Only runs with the real BSMK Core (1.0.16 or newer). Copies of Core and other loaders can't run it, so what you get is always the real thing. Nothing else changed\nNeeds framework 1.0.16",
-      "minCoreVersion": "1.0.16",
+      "changelog": "- New: join with a code, for when a Steam invite doesn't show up\n- Join a friend who is hosting from the mod's settings\nNeeds framework 1.0.19",
+      "minCoreVersion": "1.0.19",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-11-08T13:57:10.0000000Z",
-      "updatedUtc": "2026-11-13T20:43:43.0000000Z",
+      "updatedUtc": "2026-12-25T21:00:10.0000000Z",
       "countFrom": {
         "1.0.4.0": 2,
         "1.0.3.0": 6,
         "1.0.2.0": 2,
         "1.0.1.0": 2
       },
-      "authorNum": 294251978
+      "authorNum": 294251978,
+      "changelogs": {
+        "1.0.7.0": "- New: join with a code, for when a Steam invite doesn't show up\n- Join a friend who is hosting from the mod's settings"
+      }
     },
     {
       "id": "1mr1c1.instantfurnaces",
@@ -1839,21 +1852,22 @@
       "name": "Multiplayer Fixes",
       "author": "BSMK",
       "authorId": "1MR1C1",
-      "version": "1.0.9.0",
+      "version": "1.0.10.0",
       "summary": "Fair spawns, no doubled NPCs and unfrozen creatures online.",
-      "description": "Fixes for the game's own online play. Nothing changes in single player.\n\nFair spawns\nEvery player's game spawns creatures around itself, so friends standing together used to get double and creatures piled up. Now a spot belongs to whoever is nearest, and only their game spawns there. Nothing spawns within 24 blocks of any player, so creatures don't pop in right beside you.\n\nNo doubled NPCs\nNPCs from boats, houses and camps only spawn from the nearest player's game, and there's a limit on how many of the same NPC or peasant can be around (2 to start, you can change it).\n\nUnfreeze creatures\nA creature that stops getting updates is fetched fresh from the server instead of standing frozen. Creatures the server hands you but your game never got are cleared, so they don't freeze for your friends. Creatures keep walking when they pass from one player's game to another, and dead bodies left lying around get cleared.\n\nWater fills holes\nOnline the game switches water off, so digging next to the sea leaves a hole of air in it. On a Block Story Server the hole fills back in like single player.\n\nEach part can be switched off on its own. Everyone on the server should have it for it to work best.\n\nGems online\nOnline the game switches gems off. On a Block Story Server they work like single player: your count shows at the top, mining drops them and you can spend them. Each server keeps its own gems, apart from your single player ones. Any other server is left alone.",
+      "description": "Fixes for the game's own online play. Nothing changes in single player.\n\nFair spawns\nEvery player's game spawns creatures around itself, so friends standing together used to get double and creatures piled up. Now a spot belongs to whoever is nearest, and only their game spawns there. Nothing spawns within 24 blocks of any player, so creatures don't pop in right beside you.\n\nNo doubled NPCs\nNPCs from boats, houses and camps only spawn from the nearest player's game, and there's a limit on how many of the same NPC or peasant can be around (2 to start, you can change it).\n\nUnfreeze creatures\nA creature that stops getting updates is fetched fresh from the server instead of standing frozen. Creatures the server hands you but your game never got are cleared, so they don't freeze for your friends. Creatures keep walking when they pass from one player's game to another, and dead bodies left lying around get cleared.\n\nNo double smelting\nOnline, a furnace could smelt the same thing twice and give you extra. It now gives what you put in, once.\n\nEach part can be switched off on its own. Everyone on the server should have it for it to work best.\n\nGems online\nOnline the game switches gems off. On a Block Story Server they work like single player: your count shows at the top, mining drops them and you can spend them. Each server keeps its own gems, apart from your single player ones. Any other server is left alone.",
       "category": "Quality of Life",
       "tags": [
         "Quality of Life",
-        "Multiplayer"
+        "Multiplayer",
+        "Server Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.multiplayerfixes-v1.0.0.0/icon1.png",
       "screenshots": [
         "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.multiplayerfixes-v1.0.0.0/shot1.png"
       ],
-      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.multiplayerfixes-v1.0.9.0/MultiplayerFixes.dll",
-      "size": 41472,
-      "sha256": "52D2B6DD7DA6B155CDA7C93CE9E4A01FAB249FF4609EBCBB7D922EC8B564E897",
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.multiplayerfixes-v1.0.10.0/MultiplayerFixes.dll",
+      "size": 44544,
+      "sha256": "A9B2519A74110EE04598A6B32C8AA7B0C875C909B1D2F76FCDEA29D85D9E88F7",
       "downloads": 0,
       "rating": 0,
       "ratingCount": 0,
@@ -1871,12 +1885,12 @@
       "flagged": false,
       "deprecated": false,
       "featured": false,
-      "changelog": "- Fixed: online gems were your single player gems. Now each Block Story Server has its own gems, starting at 0, and your single player gems are left alone\nNeeds framework 1.0.17",
-      "minCoreVersion": "1.0.17",
+      "changelog": "- Fixed: furnaces online could smelt the same item twice\n- Removed the water refill\nNeeds framework 1.0.19",
+      "minCoreVersion": "1.0.19",
       "conflicts": [],
       "capabilities": [],
       "createdUtc": "2026-11-13T10:37:32.0000000Z",
-      "updatedUtc": "2026-11-20T14:21:36.0000000Z",
+      "updatedUtc": "2026-12-25T21:00:10.0000000Z",
       "countFrom": {
         "1.0.1.0": 6,
         "1.0.0.0": 4
@@ -1885,7 +1899,8 @@
       "changelogs": {
         "1.0.7.0": "- Fixed: on a server almost no animals or mobs showed up, because creatures the server handed over early got cleared. That part is gone",
         "1.0.8.0": "- New: gems work on Block Story Servers like single player. Shown at the top, dropped when mining, and you can spend them. Other servers are left alone",
-        "1.0.9.0": "- Fixed: online gems were your single player gems. Now each Block Story Server has its own gems, starting at 0, and your single player gems are left alone"
+        "1.0.9.0": "- Fixed: online gems were your single player gems. Now each Block Story Server has its own gems, starting at 0, and your single player gems are left alone",
+        "1.0.10.0": "- Fixed: furnaces online could smelt the same item twice\n- Removed the water refill"
       }
     },
     {
@@ -2040,6 +2055,61 @@
       "updatedUtc": "2026-12-12T16:12:44.244Z",
       "countFrom": {
         "1.0.0.0": 2
+      }
+    },
+    {
+      "id": "1mr1c1.timber",
+      "name": "Timber",
+      "author": "BSMK",
+      "authorId": "1MR1C1",
+      "version": "1.0.0.0",
+      "summary": "Cut a gap in the trunk and the whole tree comes down in neat stacks.",
+      "description": "Cut 3 logs in a row out of a trunk and the rest of the tree falls. The logs, sticks, apples, nests, honey and saplings land at the foot of the trunk in stacks, and only the leaves disappear.\n\nTrees that touch are kept apart, so you never get half a tree floating in the air and the one next door keeps its leaves. Thick and hollow trunks work too, just cut the gap all the way round.\n\nThe stump and the logs under the ground come out as well, and the hole gets filled in. Logs and leaves you placed yourself are never touched.\n\nYou can change the gap height, how fast the leaves go, the sapling chance, and whether the stump is taken.\n\nWorks on multiplayer servers too, except for filling the hole.",
+      "category": "Tools & Utility",
+      "tags": [
+        "Tools & Utility",
+        "Quality of Life",
+        "Single Player",
+        "Multiplayer",
+        "Client Side"
+      ],
+      "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.timber-v1.0.0.0/icon1.png",
+      "screenshots": [
+        "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.timber-v1.0.0.0/shot1.png"
+      ],
+      "downloadUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.timber-v1.0.0.0/Timber.dll",
+      "size": 147456,
+      "sha256": "D2DAE7832BFF4B1868772171B8DAB94FA803AD4D51A93BB72A472FCABA42FB36",
+      "downloads": 0,
+      "rating": 0,
+      "ratingCount": 0,
+      "gameVersions": [
+        "14.x"
+      ],
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "dependencies": [],
+      "license": "All rights reserved",
+      "supportUrl": "https://discord.gg/haTEJB8NXE",
+      "verified": true,
+      "flagged": false,
+      "deprecated": false,
+      "featured": false,
+      "changelog": "- First version: cut a 3 high gap in the trunk and the whole tree falls, everything on it drops in stacks\nNeeds framework 1.0.19",
+      "minCoreVersion": "1.0.19",
+      "conflicts": [],
+      "capabilities": [],
+      "createdUtc": "2026-12-25T21:00:10.0000000Z",
+      "updatedUtc": "2026-12-25T21:00:10.0000000Z",
+      "countFrom": {
+        "1.0.1.0": 6,
+        "1.0.0.0": 4
+      },
+      "authorNum": 294251978,
+      "changelogs": {
+        "1.0.0.0": "- First version: cut a 3 high gap in the trunk and the whole tree falls, everything on it drops in stacks"
       }
     }
   ]
