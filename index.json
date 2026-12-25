@@ -14,7 +14,8 @@
       "tags": [
         "Tools & Utility",
         "Quality of Life",
-        "Single Player"
+        "Single Player",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.xray-v1.0.0.0/icon1.png",
       "screenshots": [
@@ -203,7 +204,8 @@
         "UI & HUD",
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.minimap-v1.0.0.0/icon1.png",
       "screenshots": [
@@ -325,7 +327,8 @@
       "tags": [
         "Mobs & Creatures",
         "Pets & Mounts",
-        "Single Player"
+        "Single Player",
+        "Server Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.xenor-v1.0.0.0/icon1.png",
       "screenshots": [
@@ -379,7 +382,8 @@
         "Tools & Utility",
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.veinminer-v1.0.0.0/icon1.png",
       "screenshots": [
@@ -445,7 +449,8 @@
       "tags": [
         "Gameplay",
         "Quality of Life",
-        "Single Player"
+        "Single Player",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.soultools-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -502,7 +507,8 @@
       "tags": [
         "Gameplay",
         "Quality of Life",
-        "Single Player"
+        "Single Player",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.betterfishing-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -553,7 +559,8 @@
       "tags": [
         "Gameplay",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.betteraim-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -607,7 +614,8 @@
       "tags": [
         "Gameplay",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Server Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.betterbows-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -667,7 +675,8 @@
       "tags": [
         "Gameplay",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Server Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.betterguns-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -728,7 +737,8 @@
       "tags": [
         "Gameplay",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.bettermagic-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -779,7 +789,8 @@
       "tags": [
         "Tools & Utility",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Server Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.buildwand-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -834,7 +845,8 @@
         "UI & HUD",
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.equipmenthud-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -892,7 +904,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.gravestone-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -945,7 +958,8 @@
         "Pets & Mounts",
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.petrecall-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -997,7 +1011,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.flickerfix-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1048,7 +1063,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.moreslots-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1099,7 +1115,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.mousecontrols-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1159,7 +1176,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.autopickup-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1209,7 +1227,8 @@
       "tags": [
         "Tools & Utility",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.ogreplicator-v1.0.0.0/icon3.png",
       "screenshots": [
@@ -1260,7 +1279,8 @@
       "tags": [
         "Gameplay",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Server Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.fewerstructures-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1312,7 +1332,8 @@
       "tags": [
         "Gameplay",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.climbstairsfaster-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1418,7 +1439,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.instantfurnaces-v1.0.0.0/icon2.png",
       "screenshots": [
@@ -1468,7 +1490,8 @@
         "Quality of Life",
         "Tools & Utility",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.craftfrominventory-v1.0.0.0/icon1.png",
       "screenshots": [
@@ -1755,7 +1778,8 @@
       "tags": [
         "Quality of Life",
         "Single Player",
-        "Multiplayer"
+        "Multiplayer",
+        "Client Side"
       ],
       "iconUrl": "https://github.com/1MR1C1/BSMK-mods/releases/download/1mr1c1.sneak-v1.0.0.0/icon2.png",
       "screenshots": [
