@@ -1,0 +1,41 @@
+# Lets a mod author hand one of their mods to someone else. The launcher opens an issue titled
+# "Mod transfer: <mod id>"; this checks the issue was opened by the mod's own GitHub account, scans
+# the mod's file again and changes the owner in index.json.
+name: Mod transfer
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# shares the queue with the other jobs that write index.json, so they can't overwrite each other
+concurrency:
+  group: store-index
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: startsWith(github.event.issue.title, 'Mod transfer:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # see virus-scan.yml, same thing
+      - name: ClamAV
+        continue-on-error: true
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y clamav > /dev/null
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam --quiet
+      - run: node .github/mod-transfer.mjs
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.MODSUBMIT_WEBHOOK }}

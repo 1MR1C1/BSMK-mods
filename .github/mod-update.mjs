@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { scanFile, saveScan, describe } from "./virus-scan.mjs";
+import { scan } from "./code-scan.mjs";
 import { owns, followRename, liveCount, isBanned } from "./authors.mjs";
 import { hasCheck, required, raiseMinCore, howTo } from "./bsmk-check.mjs";
 
@@ -28,20 +29,6 @@ const ownerApproved = event.action === "labeled" && event.label?.name === "appro
 
 // same list as listing-edit.mjs and the launcher's CommentFilter.cs
 const explicit = /\b(porn|pornhub|xxx|nsfw|sex|sexual|nude|nudes|naked|boobs|tits|titty|nipple|penis|vagina|pussy|dick|cock|cum|blowjob|handjob|masturbat\w*|orgasm|hentai|rape|rapist|pedo|paedo|pedophile|paedophile|cp|loli|shota|fuck\w*|f4f|slut|whore|cunt|anal|creampie|deepthroat|bukkake|fetish|bdsm|onlyfans)\b/i;
-
-// names a Block Story mod has no business using. .NET keeps every type and method a DLL calls as a
-// plain zero-ended word inside the file, so an exact-word match finds them without decompiling.
-// it won't stop someone determined to hide things, it's there to catch the obvious, and the author
-// already passed a full check by hand on their first mod.
-// trusted authors only get held for the first two, the rest is normal for some mods (update checks,
-// settings in the registry) and they've earned the benefit of the doubt
-const alwaysHold = new Set(["starts other programs", "loads hidden code"]);
-const watched = {
-  "goes on the internet": ["WebClient", "HttpClient", "HttpWebRequest", "WebRequest", "UnityWebRequest", "Socket", "TcpClient", "UdpClient", "TcpListener", "Dns", "Ping", "SmtpClient"],
-  "starts other programs": ["Process", "ProcessStartInfo"],
-  "loads hidden code": ["LoadFrom", "LoadFile", "UnsafeLoadFrom", "CompileAssemblyFromSource", "DllImportAttribute"],
-  "reads the registry": ["Registry", "RegistryKey"],
-};
 
 function gh(path, method = "GET", body) {
   return fetch(api + path, {
@@ -86,18 +73,6 @@ function newer(a, b) {
     if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
   }
   return false;
-}
-
-function scan(bytes) {
-  const words = new Set(bytes.toString("latin1").split("\0"));
-  const found = [];
-  for (const [what, names] of Object.entries(watched)) {
-    const hits = names.filter(n => words.has(n));
-    if (hits.length) found.push({ text: `${what} (${hits.join(", ")})`, serious: alwaysHold.has(what) });
-  }
-  // deleting a file is fine on its own (configs), deleting whole folders isn't
-  if (words.has("Directory") && words.has("Delete")) found.push({ text: "can delete folders (Directory.Delete)", serious: false });
-  return found;
 }
 
 async function say(text, close, labels = []) {
